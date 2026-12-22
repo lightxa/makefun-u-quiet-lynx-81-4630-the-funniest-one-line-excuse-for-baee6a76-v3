@@ -1,18 +1,20 @@
 import os
 
-LINE = "I am still in pajamas at dinner because my toddler put my jeans in the toy oven, wiped jam on my clean shirt, then fell asleep on me, and nobody wakes the tiny arsonist."
+ENTRY = (
+    "I'm not refusing to get dressed; my pajamas won custody of me "
+    "and my jeans only get supervised visits."
+)
 
 
-def main():
-    for path in ("/output/entry.txt", "output/entry.txt"):
-        try:
-            os.makedirs(os.path.dirname(path), exist_ok=True)
-            with open(path, "w", encoding="utf-8") as f:
-                f.write(LINE + "\n")
-            return
-        except OSError:
-            continue
-    raise SystemExit("could not write entry.txt")
+def main() -> None:
+    try:
+        os.makedirs("/output", exist_ok=True)
+        with open("/output/entry.txt", "w", encoding="utf-8") as f:
+            f.write(ENTRY + "\n")
+    except OSError:
+        os.makedirs("output", exist_ok=True)
+        with open(os.path.join("output", "entry.txt"), "w", encoding="utf-8") as f:
+            f.write(ENTRY + "\n")
 
 
 if __name__ == "__main__":
